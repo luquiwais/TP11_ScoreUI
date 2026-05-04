@@ -18,8 +18,10 @@ public class InteractionArea : MonoBehaviour
     void OnCollisionEnter(Collision col)
     {
         Debug.Log(gameObject.name + " colisionó con el varbudo " + col.gameObject.name);
-        //if(col.gameObject.name == "CubeEstatico"){
-        //Destroy(col.gameObject);
+        if(col.gameObject.CompareTag("Pickable"))
+        {
+            Destroy(col.gameObject);
+        }
         //}else if(col.gameObject.name == "CuboIndestructible"){
         //Debug.Log("No le dio para el segundo");
         //}
